@@ -6,8 +6,7 @@ import '../../config/api/api_end_point.dart';
 import '../../utils/constants/app_string.dart';
 import '../../utils/log/api_log.dart';
 import 'api_response_model.dart';
-import 'package:dio_cookie_manager/dio_cookie_manager.dart';
-import 'package:cookie_jar/cookie_jar.dart';
+
 
 class ApiService {
   static final Dio _dio = _getMyDio();
@@ -140,7 +139,6 @@ class ApiService {
 /// ========== [ DIO INSTANCE WITH INTERCEPTORS ] ========== ///
 Dio _getMyDio() {
   Dio dio = Dio();
-  final cookieJar = CookieJar();
 
   dio.interceptors.addAll([
     InterceptorsWrapper(
@@ -164,7 +162,6 @@ Dio _getMyDio() {
         handler.next(error);
       },
     ),
-    CookieManager(cookieJar),
     apiLog(),
   ]);
 

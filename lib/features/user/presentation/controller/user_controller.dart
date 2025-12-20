@@ -1,5 +1,6 @@
 import 'package:assignment/features/user/data/model/user_model.dart';
 import 'package:assignment/features/user/domain/repository.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import '../../../../utils/helpers/debounce_helper.dart';
 import '../../../../utils/log/error_log.dart';
@@ -12,11 +13,11 @@ class UserProvider extends ChangeNotifier {
   List<UserModel> users = <UserModel>[];
   List<UserModel> temporaryUsers = <UserModel>[];
 
-  Future<void> getUser() async {
+  Future<void> getUser(BuildContext context) async {
     isLoading = true;
     notifyListeners();
 
-    final fetchedUsers = await getUserRepo(page);
+    final fetchedUsers = await getUserRepo(context, page);
 
     users
       ..clear()
@@ -33,6 +34,7 @@ class UserProvider extends ChangeNotifier {
   final Debounce debounce = Debounce(milliseconds: 300);
 
   void searchUser(String query) {
+    debounce.cancel();
     debounce.run(() {
       final searchText = query.trim().toLowerCase();
 
@@ -48,7 +50,7 @@ class UserProvider extends ChangeNotifier {
     });
   }
 
-  Future<void> moreUser() async {
+  Future<void> moreUser(BuildContext context) async {
     try {
       if (isLoadingMore || isLoading) return;
 
@@ -57,7 +59,7 @@ class UserProvider extends ChangeNotifier {
 
       page++;
 
-      final newUsers = await getUserRepo(page);
+      final newUsers = await getUserRepo(context, page);
 
       if (newUsers.isNotEmpty) {
         users.addAll(newUsers);
@@ -72,5 +74,11 @@ class UserProvider extends ChangeNotifier {
       isLoadingMore = false;
       notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    debounce.cancel();
+    super.dispose();
   }
 }

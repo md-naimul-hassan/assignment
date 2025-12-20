@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import '../../component/screen/error_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/user/presentation/screen/user_screen.dart';
 import '../../features/user/presentation/screen/user_details_screen.dart';
@@ -9,6 +10,7 @@ class AppRoutes {
   static const String splash = 'splash';
   static const String users = 'users';
   static const String userDetails = 'userDetails';
+  static const String errorScreen = 'error_screen.dart';
 
   static final GoRouter router = GoRouter(
     initialLocation: '/',
@@ -18,13 +20,13 @@ class AppRoutes {
 
     routes: [
       GoRoute(
-        path: '/',
+        path: '/splash',
         name: splash,
         builder: (context, state) => const SplashScreen(),
       ),
 
       GoRoute(
-        path: '/users',
+        path: '/',
         name: users,
         builder: (context, state) => const UserScreen(),
       ),
@@ -53,6 +55,16 @@ class AppRoutes {
 
           return UserDetailsScreen(user: user);
         },
+      ),
+
+      GoRoute(
+        path: '/error_screen.dart',
+        name: errorScreen,
+        builder: (context, state) => ErrorScreen(
+          onTap: () {
+            context.pushNamed(users);
+          },
+        ),
       ),
     ],
   );
